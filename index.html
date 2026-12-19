@@ -321,7 +321,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: clamp(12px, 0.8vw, 13px);
+            font-size: clamp(13.5px, 0.92vw, 15px);
         }
         thead th {
             position: sticky;
@@ -329,11 +329,11 @@
             z-index: 2;
             background: var(--primary-deep);
             color: #fff;
-            font-weight: 600;
-            font-size: 11px;
+            font-weight: 700;
+            font-size: clamp(11.5px, 0.78vw, 12.5px);
             text-transform: uppercase;
-            letter-spacing: 0.4px;
-            padding: 10px 12px;
+            letter-spacing: 0.45px;
+            padding: 11px 13px;
             text-align: left;
             white-space: nowrap;
             cursor: pointer;
@@ -344,39 +344,51 @@
         .sort-ind { margin-left: 4px; opacity: 0.55; font-size: 10px; }
         thead th.sorted .sort-ind { opacity: 1; }
         tbody td {
-            padding: 8px 12px;
-            border-bottom: 1px solid #F0F1F4;
-            color: #27272A;
+            padding: 10px 13px;
+            border-bottom: 1px solid #EAECEF;
+            color: #1F2937;
             vertical-align: middle;
         }
         tbody tr:nth-child(even) { background: #FAF9FA; }
         tbody tr:hover { background: var(--primary-soft); }
+        td.col-desc {
+            font-size: clamp(14.5px, 1.05vw, 17px);
+            font-weight: 600;
+            color: #111827;
+            line-height: 1.3;
+        }
         td.col-num {
             text-align: right;
-            font-weight: 700;
+            font-size: clamp(15px, 1.1vw, 18px);
+            font-weight: 800;
             color: var(--primary);
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
+            letter-spacing: -0.2px;
         }
         td.col-code {
             font-family: Consolas, 'Cascadia Mono', monospace;
-            font-size: 11.5px;
-            color: var(--faint);
+            font-size: clamp(13.5px, 0.94vw, 15.5px);
+            font-weight: 600;
+            color: #1F2937;
+            letter-spacing: 0.25px;
             white-space: nowrap;
         }
         td.col-area {
+            font-size: clamp(14px, 0.95vw, 15.5px);
             font-weight: 700;
+            color: #111827;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
         .dep {
             display: inline-block;
-            padding: 2px 8px;
+            padding: 3px 9px;
             border-radius: 999px;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 700;
             background: #EFEFF3;
-            color: #3D414A;
+            color: #27272A;
         }
         .dep.c070 { background: var(--primary); color: #fff; }
         .footer {
@@ -616,7 +628,11 @@
             .len-ctrl { font-size: 12px; }
             .mobile-hint { display: block; }
             .table-scroll { max-height: 64vh; }
-            thead th, tbody td { padding: 7px 9px; font-size: 11.5px; }
+            thead th, tbody td { padding: 8px 10px; font-size: 12.5px; }
+            td.col-desc { font-size: 14px; }
+            td.col-code { font-size: 13px; }
+            td.col-num { font-size: 14.5px; }
+            td.col-area { font-size: 13px; }
             .footer { padding: 10px 12px; justify-content: center; text-align: center; }
             .pg-group { justify-content: center; }
             .login-box { padding: 26px 20px; }
@@ -659,7 +675,7 @@
                     <div class="eyebrow">Samack RGIS Aracaju-SE · D 697 · Leroy Merlin 50</div>
                     <h1>Análises RGIS</h1>
                     <div class="hero-sub">
-                        Inventário 09/06/2026 · Atualizado em 19/12/2026 às 13:09
+                        Inventário 09/06/2026 · Atualizado em 19/12/2026 às 13:22
                     </div>
                 </div>
                 <div class="hero-tabs" id="nav-tabs">
@@ -1169,7 +1185,7 @@
                             <td><span class="${depCls}">${esc(r.Deposito)}</span></td>
                             <td class="col-code">${esc(r.EAN)}</td>
                             <td class="col-code">${esc(r.LM)}</td>
-                            <td>${esc(r.Descricao)}</td>
+                            <td class="col-desc">${esc(r.Descricao)}</td>
                             <td class="col-num">${fmtNum(r.Qtd, 3)}</td>
                         </tr>`;
                     }
