@@ -19,8 +19,13 @@
             --faint: #737985;
         }
         * { box-sizing: border-box; }
-        body {
+        html, body {
             margin: 0;
+            padding: 0;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        body {
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
@@ -31,39 +36,41 @@
         .hero {
             background: linear-gradient(125deg, var(--primary-deep) 0%, var(--primary) 58%, #9C1233 100%);
             color: #fff;
-            padding: 24px 28px 66px;
+            padding: 16px clamp(12px, 1.5vw, 24px) 52px;
         }
         .hero-inner {
-            max-width: 1440px;
+            width: 100%;
+            max-width: none;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 18px;
+            gap: 14px;
             flex-wrap: wrap;
         }
         .eyebrow {
             font-size: 11px;
-            letter-spacing: 1px;
+            letter-spacing: 0.9px;
             text-transform: uppercase;
-            opacity: 0.84;
-            margin-bottom: 4px;
+            opacity: 0.85;
+            margin-bottom: 2px;
         }
         .hero h1 {
             margin: 0;
-            font-size: 26px;
+            font-size: clamp(21px, 1.6vw, 26px);
             font-weight: 700;
             letter-spacing: -0.3px;
             color: #fff;
+            line-height: 1.15;
         }
         .hero-sub {
-            font-size: 12.5px;
+            font-size: 12px;
             opacity: 0.84;
-            margin-top: 4px;
+            margin-top: 2px;
         }
         .hero-tabs {
             display: none;
-            gap: 6px;
+            gap: 4px;
             background: rgba(0, 0, 0, 0.22);
             padding: 4px;
             border-radius: 999px;
@@ -76,10 +83,11 @@
             font-family: inherit;
             font-size: 13px;
             font-weight: 600;
-            padding: 8px 18px;
+            padding: 7px 18px;
             border-radius: 999px;
             cursor: pointer;
             transition: all 0.15s ease;
+            white-space: nowrap;
         }
         .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
         .tab-btn.active {
@@ -89,27 +97,28 @@
         }
 
         .wrap {
-            max-width: 1440px;
-            margin: -46px auto 36px;
-            padding: 0 28px;
+            width: 100%;
+            max-width: none;
+            margin: -38px auto 24px;
+            padding: 0 clamp(12px, 1.5vw, 24px);
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 12px;
         }
         .kpis {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
         }
         .kpi {
             background: var(--surface);
-            border-radius: 12px;
-            padding: 18px 20px;
-            box-shadow: 0 8px 24px rgba(20, 22, 25, 0.08);
+            border-radius: 10px;
+            padding: 13px 18px;
+            box-shadow: 0 6px 20px rgba(20, 22, 25, 0.08);
             border: 1px solid rgba(128, 0, 32, 0.08);
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
             gap: 10px;
             min-width: 0;
         }
@@ -118,48 +127,49 @@
             font-weight: 700;
             color: var(--faint);
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.55px;
         }
         .kpi-value {
-            font-size: clamp(20px, 1.8vw, 27px);
+            font-size: clamp(19px, 1.75vw, 27px);
             font-weight: 800;
             color: var(--primary);
-            margin-top: 6px;
+            margin-top: 3px;
             font-variant-numeric: tabular-nums;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.4px;
             white-space: nowrap;
         }
         .kpi-note {
-            font-size: 11.5px;
+            font-size: 11px;
             color: var(--faint);
-            margin-top: 4px;
+            margin-top: 2px;
         }
         .kpi-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
             background: var(--primary-soft);
             color: var(--primary);
             display: grid;
             place-items: center;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
             flex-shrink: 0;
         }
 
         .mid-grid {
             display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 14px;
+            grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+            gap: 12px;
         }
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 10px;
             box-shadow: 0 2px 6px rgba(20, 22, 25, 0.04);
+            min-width: 0;
         }
         .card-head {
-            padding: 13px 16px 10px;
+            padding: 10px 14px 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -174,17 +184,18 @@
             font-family: inherit;
             font-size: 11.5px;
             font-weight: 600;
-            padding: 4px 10px;
+            padding: 3px 10px;
             border-radius: 999px;
             cursor: pointer;
+            flex-shrink: 0;
         }
         .clear-btn:hover:not(:disabled) { background: var(--primary); color: #fff; }
         .clear-btn:disabled { opacity: 0.4; cursor: default; }
         .chips {
-            padding: 12px 16px 14px;
+            padding: 10px 14px 12px;
             display: flex;
             flex-wrap: wrap;
-            gap: 7px;
+            gap: 6px;
         }
         .chip {
             border: 1px solid #D5D8DF;
@@ -193,7 +204,7 @@
             font-family: inherit;
             font-size: 12px;
             font-weight: 500;
-            padding: 6px 12px;
+            padding: 5px 11px;
             border-radius: 999px;
             cursor: pointer;
             transition: all 0.12s ease;
@@ -210,14 +221,14 @@
 
         /* Gráfico Top Setores (SVG/CSS puro, zero CDN) */
         .chart-body {
-            padding: 10px 16px 14px;
+            padding: 9px 14px 11px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
         }
         .bar-row {
             display: grid;
-            grid-template-columns: 98px 1fr 84px;
+            grid-template-columns: 98px 1fr 88px;
             align-items: center;
             gap: 10px;
             font-size: 11.5px;
@@ -230,7 +241,7 @@
             text-overflow: ellipsis;
         }
         .bar-track {
-            height: 9px;
+            height: 8px;
             background: #EFEFF3;
             border-radius: 999px;
             overflow: hidden;
@@ -249,15 +260,23 @@
             white-space: nowrap;
         }
 
-        /* Tabela */
+        /* Tabela ampla */
         .toolbar {
-            padding: 12px 16px;
+            padding: 10px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
             border-bottom: 1px solid var(--border);
+        }
+        .mobile-hint {
+            display: none;
+            font-size: 11px;
+            color: var(--faint);
+            padding: 6px 12px;
+            background: #FAFAFB;
+            border-bottom: 1px solid #F0F1F4;
         }
         .len-ctrl {
             font-size: 12.5px;
@@ -281,11 +300,11 @@
         .search {
             border: 1px solid #D5D8DF;
             border-radius: 999px;
-            padding: 7px 14px;
+            padding: 6px 14px;
             font-family: inherit;
             font-size: 12.5px;
             min-width: 240px;
-            flex: 0 1 340px;
+            flex: 0 1 380px;
             outline: none;
             color: var(--text);
         }
@@ -295,14 +314,14 @@
         }
         .table-scroll {
             overflow-x: auto;
-            max-height: 580px;
+            max-height: clamp(500px, 74vh, 1100px);
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 12.5px;
+            font-size: clamp(12px, 0.8vw, 13px);
         }
         thead th {
             position: sticky;
@@ -314,7 +333,7 @@
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.4px;
-            padding: 11px 13px;
+            padding: 10px 12px;
             text-align: left;
             white-space: nowrap;
             cursor: pointer;
@@ -325,7 +344,7 @@
         .sort-ind { margin-left: 4px; opacity: 0.55; font-size: 10px; }
         thead th.sorted .sort-ind { opacity: 1; }
         tbody td {
-            padding: 9.5px 13px;
+            padding: 8px 12px;
             border-bottom: 1px solid #F0F1F4;
             color: #27272A;
             vertical-align: middle;
@@ -563,13 +582,51 @@
             font-weight: bold;
         }
 
-        @media (max-width: 980px) {
+        /* Notebook (1024px - 1399px) */
+        @media (max-width: 1399px) {
+            .mid-grid { grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr); }
+            .kpi-value { font-size: clamp(18px, 1.65vw, 24px); }
+        }
+        /* Tablet (769px - 1023px) */
+        @media (max-width: 1023px) {
             .mid-grid { grid-template-columns: 1fr; }
-            .kpis { grid-template-columns: 1fr; }
-            .hero { padding: 20px 14px 62px; }
-            .wrap { padding: 0 14px; }
-            .hero h1 { font-size: 22px; }
-            .search { flex: 1 1 100%; min-width: 0; }
+            .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+            .kpi { padding: 12px 14px; }
+            .kpi-icon { display: none; }
+            .kpi-value { font-size: clamp(16px, 2.3vw, 21px); }
+            .table-scroll { max-height: 68vh; }
+        }
+        /* Smartphone (<= 768px) */
+        @media (max-width: 768px) {
+            .hero { padding: 16px 12px 50px; }
+            .hero-inner { flex-direction: column; align-items: stretch; gap: 12px; }
+            .hero h1 { font-size: 21px; }
+            .hero-tabs { width: 100%; justify-content: stretch; }
+            .tab-btn { flex: 1; text-align: center; padding: 8px 10px; font-size: 12.5px; }
+            .wrap { margin-top: -36px; padding: 0 10px; gap: 10px; }
+            .kpis { grid-template-columns: 1fr; gap: 8px; }
+            .kpi { padding: 11px 14px; }
+            .kpi-icon { display: grid; width: 32px; height: 32px; font-size: 13px; }
+            .kpi-value { font-size: 20px; white-space: normal; word-break: break-word; }
+            .chips { padding: 8px 10px 10px; gap: 5px; }
+            .chip { padding: 5px 9px; font-size: 11.5px; }
+            .bar-row { grid-template-columns: 84px 1fr 78px; gap: 8px; font-size: 11px; }
+            .toolbar { padding: 10px 12px; gap: 8px; }
+            .search { flex: 1 1 100%; min-width: 0; font-size: 14px; }
+            .len-ctrl { font-size: 12px; }
+            .mobile-hint { display: block; }
+            .table-scroll { max-height: 64vh; }
+            thead th, tbody td { padding: 7px 9px; font-size: 11.5px; }
+            .footer { padding: 10px 12px; justify-content: center; text-align: center; }
+            .pg-group { justify-content: center; }
+            .login-box { padding: 26px 20px; }
+            .lm-logo { transform: scale(0.82); margin: 0 auto 12px auto; }
+            .whatsapp-popup { width: calc(100vw - 24px); right: 12px; bottom: 12px; }
+        }
+        /* Telas bem pequenas (<= 380px) */
+        @media (max-width: 380px) {
+            .lm-logo { transform: scale(0.72); }
+            .pg-btn { padding: 4px 8px; font-size: 11px; min-width: 28px; }
         }
     </style>
 </head>
@@ -602,7 +659,7 @@
                     <div class="eyebrow">Samack RGIS Aracaju-SE · D 697 · Leroy Merlin 50</div>
                     <h1>Análises RGIS</h1>
                     <div class="hero-sub">
-                        Inventário 09/06/2026 · Atualizado em 19/12/2026 às 12:33
+                        Inventário 09/06/2026 · Atualizado em 19/12/2026 às 13:09
                     </div>
                 </div>
                 <div class="hero-tabs" id="nav-tabs">
@@ -647,6 +704,7 @@
                     </label>
                     <input class="search" id="search-input" type="search" placeholder="Pesquisar área, EAN, LM ou descrição..." />
                 </div>
+                <div class="mobile-hint">⇄ Deslize a tabela lateralmente para visualizar todas as colunas.</div>
                 <div class="table-scroll">
                     <table>
                         <thead id="thead"></thead>
@@ -858,6 +916,19 @@
         function fmtBRL(n) {
             return 'R$ ' + (Number(n) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
+        function fmtCompact(n, isCurrency) {
+            const val = Number(n) || 0;
+            const abs = Math.abs(val);
+            const prefix = isCurrency ? 'R$ ' : '';
+            if (abs >= 1e6) {
+                return prefix + (val / 1e6).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'M';
+            }
+            if (abs >= 1e3) {
+                const dec = abs >= 100e3 ? 0 : 1;
+                return prefix + (val / 1e3).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: dec }) + 'K';
+            }
+            return isCurrency ? fmtBRL(val) : fmtNum(val, 0);
+        }
         function detectSectorCode(rangeStr, setorStr) {
             const s = (String(rangeStr || '') + ' ' + String(setorStr || '')).toUpperCase();
             const m = s.match(/(?:^|[\s\-])(0[1-9]|1[0-5])\s*[\-]/);
@@ -1058,11 +1129,11 @@
             document.getElementById('chart-body').innerHTML = topSectors.length
                 ? topSectors.map((t) => {
                     const w = Math.max(4, (t.val / maxBar) * 100).toFixed(1);
-                    const valTxt = tab === 'itens'
-                        ? fmtNum(t.val, 0)
-                        : 'R$ ' + Math.round(t.val / 1000).toLocaleString('pt-BR') + 'k';
-                    return `<div class="bar-row">
-                        <div class="bar-lbl" title="${esc(t.full)}">${esc(t.name)}</div>
+                    const isValor = tab !== 'itens';
+                    const valTxt = fmtCompact(t.val, isValor);
+                    const exactTxt = isValor ? fmtBRL(t.val) : fmtNum(t.val, 2);
+                    return `<div class="bar-row" title="${esc(t.full)}: ${exactTxt}">
+                        <div class="bar-lbl">${esc(t.name)}</div>
                         <div class="bar-track"><div class="bar-fill" style="width:${w}%"></div></div>
                         <div class="bar-val">${valTxt}</div>
                     </div>`;
